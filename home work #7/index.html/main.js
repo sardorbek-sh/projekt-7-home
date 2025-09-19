@@ -1,0 +1,72 @@
+class Product {
+  constructor(name, price, quantity) {
+    this.name = name;
+    this.price = price;
+    this.quantity = quantity;
+  }
+
+  getTotalPrice() {
+    return this.price * this.quantity;
+  }
+
+  info() {
+    return `Товар: ${this.name}, Цена: ${this.price}, Кол-во: ${this.quantity}, Итого: ${this.getTotalPrice()}`;
+  }
+}
+
+
+const p1 = new Product("iPhone", 1000, 3);
+console.log(p1.info()); 
+
+const p2 = new Product("Samsung", 800, 2);
+console.log(p2.info()); 
+
+
+
+
+class User {
+  constructor(name) {
+    this.name = name;
+  }
+
+  sayHello() {
+    return `Привет, я ${this.name}`;
+  }
+}
+
+class Admin extends User {
+  #password;
+
+  constructor(name) {
+    super(name);
+    this.#password = null;
+  }
+
+  sayHello() {
+    return `Здравствуйте, я админ ${this.name}`;
+  }
+
+  setPassword(password) {
+    if (password.length >= 6) {
+      this.#password = password;
+      console.log("Пароль установлен");
+    } else {
+      console.log("Ошибка: пароль слишком короткий");
+    }
+  }
+
+  checkPassword(pass) {
+    return this.#password === pass;
+  }
+}
+
+
+const u = new User("Tom");
+console.log(u.sayHello()); 
+
+const a = new Admin("Aibek");
+console.log(a.sayHello()); 
+a.setPassword("12345");     
+a.setPassword("admin123");  
+console.log(a.checkPassword("admin123")); 
+console.log(a.checkPassword("wrong"));    
